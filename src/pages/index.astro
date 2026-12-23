@@ -1,0 +1,25 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+<Layout title="Studio" subtitle="Graphic design & video editing">
+  <div class="spread">
+    {["Graphic design", "Video edits"].map((category, i) => (
+      <section>
+        <svg viewBox="0 0 300 170" aria-hidden="true" fill="none" stroke="currentColor">
+          {Array.from({length:16}, (_, j) => i === 0
+            ? <ellipse cx="150" cy="85" rx="76" ry="30" transform={`rotate(${j*11.25} 150 85)`}/>
+            : <path d="M80 25L178 85L80 145Z" transform={`translate(${j*4} 0)`}/>)}
+        </svg>
+        <h2>{category}</h2>
+        <p class="label">Coming soon</p>
+      </section>
+    ))}
+  </div>
+</Layout>
+<style>
+  .spread {display:grid;grid-template-columns:2fr 3fr;gap:clamp(24px,4vw,64px)}
+  svg {display:block;width:100%;background:var(--signal);color:var(--ink)}
+  section + section svg {color:var(--signal);background:var(--ink)}
+  h2 {margin:16px 0 4px;letter-spacing:-.035em}
+  @media(max-width:640px) {.spread {grid-template-columns:1fr}}
+</style>

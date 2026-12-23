@@ -1,0 +1,31 @@
+@import "./tokens.css";
+/* The paper runs across the type and the relief in one continuous layer. */
+body::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:100;
+  pointer-events:none;
+  background-image:url("../assets/print/stock.png");
+  opacity:.38;
+  mix-blend-mode:multiply;
+}
+[data-theme=dark] body::after {mix-blend-mode:screen; opacity:.24;filter:invert(1)}
+body {position:relative;overflow-x:clip}
+
+* {box-sizing:border-box;margin:0}
+body {background:var(--canvas);color:var(--text);font:18px/1.5 var(--font-sans);min-height:100vh}
+main, .mast {width:min(calc(100% - 2 * var(--gutter)),var(--measure));margin:auto}
+.mast {height:var(--mast);display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid}
+a,button {color:inherit;text-decoration:none;font:inherit;font-weight:650}
+button {background:none;border:none;cursor:pointer;padding:0}
+a:hover,button:hover {color:var(--accent)}
+main:has(.subtitle) {padding-block:var(--gap)}
+main > h1 {font:400 clamp(42px,12vw,200px)/1 var(--font-display);text-transform:uppercase;letter-spacing:-.025em}
+.subtitle {font:italic clamp(28px,4vw,68px)/1.1 var(--font-serif);margin:16px 0 56px}
+.label {font:500 12px/1.4 var(--font-mono);letter-spacing:.05em;text-transform:uppercase}
+::selection {background:var(--signal);color:var(--ink)}
+
+.mast a {font:400 26px var(--font-display);text-transform:uppercase}
+@media (scripting:none) {#theme-toggle {display:none}}
+@media (prefers-reduced-motion:reduce) {* {transition:none!important;animation:none!important}}

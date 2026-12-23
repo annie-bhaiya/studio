@@ -1,0 +1,42 @@
+---
+import "../styles/site.css";
+import ThemeToggle from "../components/ThemeToggle.astro";
+interface Props { title: string; subtitle?: string; description?: string }
+const { title, subtitle, description } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>{title} — Divyansh Jain</title>
+    <meta name="description" content={description ?? subtitle + " by Divyansh Jain"}/>
+    <script is:inline>
+      (function () {
+        try {
+          const stored = localStorage.getItem("theme-preference");
+          if (stored === "dark" || stored === "light") {
+            document.documentElement.setAttribute("data-theme", stored);
+          } else {
+            document.documentElement.setAttribute("data-theme", "light");
+          }
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="mast">
+      <a href={import.meta.env.BASE_URL}>Studio</a>
+      <ThemeToggle/>
+    </header>
+    <main>
+      {subtitle && <>
+        <h1>{title}</h1>
+        <p class="subtitle">{subtitle}</p>
+      </>}
+      <slot/>
+    </main>
+  </body>
+</html>

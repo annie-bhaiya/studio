@@ -1,0 +1,60 @@
+---
+// src/components/ThemeToggle.astro
+import Icon from "./icons/Icon.astro";
+---
+
+<button
+  type="button"
+  id="theme-toggle"
+  class="theme-toggle"
+  aria-label="Switch between light and dark theme"
+  title="Switch theme"
+>
+  <span class="theme-icon light-icon" aria-hidden="true">
+    <Icon name="moon" size={19} />
+  </span>
+  <span class="theme-icon dark-icon" aria-hidden="true">
+    <Icon name="sun" size={19} />
+  </span>
+  <span class="sr-only">Toggle theme</span>
+</button>
+
+<style>
+  .theme-toggle {display:grid;place-items:center;min-width:42px;height:44px}
+  .theme-icon {display:flex;transition:transform .3s}
+  .theme-toggle:hover .theme-icon {transform:rotate(25deg)}
+  .dark-icon,:global(html[data-theme=dark]) .light-icon,.sr-only {display:none}
+  :global(html[data-theme=dark]) .dark-icon {display:flex}
+</style>
+
+<script>
+  function syncToggleState(toggle: HTMLElement) {
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    toggle.setAttribute("aria-pressed", String(isDark));
+    toggle.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
+  }
+
+  function setupThemeToggle() {
+    const toggle = document.getElementById("theme-toggle");
+    if (!toggle) return;
+
+    syncToggleState(toggle);
+    if (toggle.dataset.bound === "true") return;
+    toggle.dataset.bound = "true";
+
+    toggle.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      const next = current === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      syncToggleState(toggle);
+      try {
+        localStorage.setItem("theme-preference", next);
+      } catch (e) {
+        // localStorage not available
+      }
+    });
+  }
+
+  setupThemeToggle();
+  document.addEventListener("astro:after-swap", setupThemeToggle);
+</script>
